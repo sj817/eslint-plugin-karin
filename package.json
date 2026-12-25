@@ -1,7 +1,7 @@
 {
   "name": "@qwqo/eslint-plugin-karin",
   "type": "module",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "面向现代 TypeScript、Vue 3、React 与 Monorepo 的通用扁平化 ESLint 规则预设与配置工厂",
   "author": "Lain.",
   "license": "MIT",
