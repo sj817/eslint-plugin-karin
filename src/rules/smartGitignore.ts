@@ -5,7 +5,7 @@
 
 import { detectLineEnding } from './shared'
 
-import type { ESLint, Language, Rule, SourceCode } from 'eslint'
+import type { ESLint, Rule, SourceCode } from 'eslint'
 
 interface GitignoreAstNode {
   loc: {
@@ -16,6 +16,8 @@ interface GitignoreAstNode {
   text: string
   type: 'GitignoreDocument'
 }
+
+type GitignoreLanguage = NonNullable<ESLint.Plugin['languages']>[string]
 
 interface GroupDefinition {
   readonly header: string
@@ -211,9 +213,9 @@ class GitignoreSourceCode {
 /**
  * ESLint 原生 .gitignore 语言插件定义
  */
-export const gitignoreLanguage: Language = {
+export const gitignoreLanguage: GitignoreLanguage = {
   columnStart: 0,
-  createSourceCode (file, parseResult) {
+  createSourceCode (file: { body: string | Uint8Array }, parseResult: { ast?: unknown }) {
     return new GitignoreSourceCode(
       String(file.body),
       parseResult.ast as GitignoreAstNode,
@@ -222,7 +224,7 @@ export const gitignoreLanguage: Language = {
   fileType: 'text',
   lineStart: 1,
   nodeTypeKey: 'type',
-  parse (file) {
+  parse (file: { body: string | Uint8Array }) {
     const text = String(file.body)
     const lines = text.split(/\r?\n/)
     const lastLine = lines.at(-1) ?? ''
