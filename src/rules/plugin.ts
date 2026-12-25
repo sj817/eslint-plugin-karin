@@ -15,7 +15,7 @@ import type { ESLint } from 'eslint'
 export const karinRulesPlugin: ESLint.Plugin = {
   meta: {
     name: '@qwqo/eslint-plugin-karin',
-    version: '0.1.0',
+    version: '0.1.1',
   },
   rules: {
     'concise-guard': conciseGuardRule,
