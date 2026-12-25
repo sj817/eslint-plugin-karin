@@ -1,0 +1,16 @@
+{
+  "name": "@example/monorepo",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "多包 Monorepo 根配置样板工程",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@qwqo/eslint-plugin-karin": "^1.0.0",
+    "eslint": "^10.4.1",
+    "typescript": "^5.8.2"
+  }
+}

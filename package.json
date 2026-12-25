@@ -1,0 +1,118 @@
+{
+  "name": "@qwqo/eslint-plugin-karin",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "面向现代 TypeScript、Vue 3、React 与 Monorepo 的通用扁平化 ESLint 规则预设与配置工厂",
+  "author": "Lain.",
+  "license": "MIT",
+  "homepage": "https://github.com/sj817/eslint-plugin-karin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sj817/eslint-plugin-karin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sj817/eslint-plugin-karin/issues"
+  },
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslint-plugin",
+    "flat-config",
+    "typescript",
+    "neostandard",
+    "perfectionist",
+    "unicorn",
+    "vue",
+    "react",
+    "prettier"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./prettier": {
+      "types": "./dist/prettier.d.mts",
+      "import": "./dist/prettier.mjs",
+      "default": "./dist/prettier.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "eslint-plugin-karin": "./dist/cli.mjs",
+    "karin-eslint": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "docs:build": "vitepress build docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepublishOnly": "pnpm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.10.0",
+    "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/css": "^2.0.1",
+    "@vitest/eslint-plugin": "^1.6.29",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-jsdoc": "^65.10.1",
+    "eslint-plugin-jsonc": "^3.4.2",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "eslint-plugin-vue": "^10.14.0",
+    "neostandard": "^0.14.2",
+    "prettier": "^3.10.3",
+    "vue-eslint-parser": "^10.5.1"
+  },
+  "devDependencies": {
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "eslint-config-flat-gitignore": "^2.4.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-regexp": "^3.3.3",
+    "eslint-plugin-toml": "^1.5.1",
+    "eslint-plugin-yml": "^3.10.1",
+    "globals": "^17.15.1",
+    "jiti": "^2.7.0",
+    "tsdown": "^0.23.12",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

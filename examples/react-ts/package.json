@@ -1,0 +1,22 @@
+{
+  "name": "@example/react-ts",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React 19、Hooks、Fast Refresh、CSS 校验与 Vitest 样板工程",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@qwqo/eslint-plugin-karin": "^1.0.0",
+    "eslint": "^10.4.1",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.8"
+  }
+}

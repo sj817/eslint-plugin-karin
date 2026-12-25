@@ -1,0 +1,11 @@
+{
+  // Vue 3.5 SFC 与 Composable 严格类型配置
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2023",
+  },
+  "include": ["eslint.config.ts", "src/**/*.ts", "src/**/*.vue", "tests/**/*.ts"]
+}

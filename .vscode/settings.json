@@ -1,0 +1,34 @@
+{
+  "editor.formatOnSave": false,
+  "prettier.enable": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "never"
+  },
+  "eslint.useFlatConfig": true,
+  "eslint.rules.customizations": [
+    { "rule": "style/*", "severity": "off", "fixable": true },
+    { "rule": "@stylistic/*", "severity": "off", "fixable": true },
+    { "rule": "prettier/prettier", "severity": "off", "fixable": true },
+    { "rule": "@qwqo/karin/smart-imports", "severity": "off", "fixable": true },
+    { "rule": "@qwqo/karin/smart-exports", "severity": "off", "fixable": true },
+    { "rule": "@qwqo/karin/concise-guard", "severity": "off", "fixable": true },
+    { "rule": "perfectionist/*", "severity": "off", "fixable": true },
+    { "rule": "jsonc/sort-keys", "severity": "off", "fixable": true },
+    { "rule": "yml/*", "severity": "off", "fixable": true }
+  ],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue",
+    "json",
+    "jsonc",
+    "json5",
+    "markdown",
+    "yaml",
+    "toml",
+    "css"
+  ]
+}

@@ -1,0 +1,4 @@
+[runtime]
+name = "karin-worker"
+concurrency = 4
+timeout_ms = 15000
