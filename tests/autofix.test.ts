@@ -431,4 +431,78 @@ describe('ESLint 规则实测与 --fix 黄金校验', () => {
 
     expect(ruleIds).toContain('@qwqo/karin/concise-guard')
   })
+
+  it('switch 分组穿透 case 不与 statementPadding / no-fallthrough 冲突', async () => {
+    const eslint = createLinter({}, true)
+
+    const switchCode = [
+      'export const parseFlag = (arg: string): number => {',
+      '  switch (arg) {',
+      "    case '--help':",
+      "    case '-h': {",
+      '      return 1',
+      '    }',
+      '    default: {',
+      '      return 0',
+      '    }',
+      '  }',
+      '}',
+      '',
+    ].join('\n')
+
+    const [result] = await eslint.lintText(switchCode, { filePath: 'src/switch.ts' })
+
+    expect(result.errorCount).toBe(0)
+    expect(result.output).toBeUndefined()
+  })
+
+  it('Prettier 无分号模式下的行首防 ASI 分号不触发 concise-guard 误报', async () => {
+    const eslint = createLinter({ prettier: true })
+
+    const antiAsiCode = [
+      'export const swap = (): [number, number] => {',
+      '  let a = 1',
+      '  let b = 2',
+      '  const box: { value?: number } = {}',
+      '  ;(box as { value: number }).value = 1',
+      '  ;[a, b] = [b, a]',
+      '',
+      '  return [a, b]',
+      '}',
+      '',
+    ].join('\n')
+
+    const [result] = await eslint.lintText(antiAsiCode, { filePath: 'src/anti-asi.ts' })
+    const guardMsgs = result.messages.filter(m => m.ruleId === '@qwqo/karin/concise-guard')
+
+    expect(guardMsgs).toHaveLength(0)
+  })
+
+  it('Vue 3 模板默认不强制 prefer-true-attribute-shorthand 以避免联合类型 Prop 陷阱', async () => {
+    const eslint = createLinter({
+      typescript: { typeAware: false },
+      vue: true,
+    })
+
+    const vueWithUnionProp = [
+      '<script setup lang="ts">',
+      'const enabled = true',
+      '</script>',
+      '',
+      '<template>',
+      '  <div>',
+      '    <el-option :value="true" />',
+      '    <span>{{ enabled }}</span>',
+      '  </div>',
+      '</template>',
+      '',
+    ].join('\n')
+
+    const [result] = await eslint.lintText(vueWithUnionProp, { filePath: 'src/Option.vue' })
+    const shorthandMsgs = result.messages.filter(
+      m => m.ruleId === 'vue/prefer-true-attribute-shorthand',
+    )
+
+    expect(shorthandMsgs).toHaveLength(0)
+  })
 })

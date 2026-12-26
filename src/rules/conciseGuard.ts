@@ -45,6 +45,25 @@ const EARLY_EXIT_TYPES = new Set<string>([
 ])
 
 /**
+ * 获取语句剥离末尾分号后的实际结束行号（避免跨行防 ASI 分号误判同行）
+ * @param sourceCode ESLint 源码分析器
+ * @param stmt 语句节点
+ * @returns 实际结束行号
+ */
+const getStatementEndLine = (
+  sourceCode: Rule.RuleContext['sourceCode'],
+  stmt: StatementListEntry,
+): number => {
+  const lastToken = sourceCode.getLastToken(stmt as unknown as Rule.Node)
+  const isSemicolon = lastToken?.type === 'Punctuator' && lastToken.value === ';'
+  const effectiveToken = isSemicolon
+    ? (sourceCode.getTokenBefore(lastToken) ?? lastToken)
+    : lastToken
+
+  return effectiveToken?.loc.end.line ?? stmt.loc?.end.line ?? -1
+}
+
+/**
  * 校验语句列表内是否存在写在同一行的并列语句
  * @param context ESLint 规则上下文
  * @param statements 语句数组
@@ -53,15 +72,14 @@ const checkSiblingStatements = (
   context: Rule.RuleContext,
   statements: StatementListEntry[],
 ): void => {
+  const { sourceCode } = context
   const realStmts = statements.filter(stmt => stmt.type !== 'EmptyStatement')
 
   for (let idx = 1; idx < realStmts.length; idx += 1) {
     const prev = realStmts[idx - 1]
     const curr = realStmts[idx]
-    const prevEndLine = prev.loc?.end.line ?? -1
-    const currStartLine = curr.loc?.start.line ?? -2
 
-    if (prevEndLine === currStartLine) {
+    if (getStatementEndLine(sourceCode, prev) === (curr.loc?.start.line ?? -2)) {
       context.report({
         message: '禁止在同一行书写多条并列语句，请拆分为独立行',
         node: curr as unknown as Rule.Node,

@@ -132,6 +132,10 @@ export default defineConfig({
   strictExports: {
     files: ['packages/**/*.ts'],
   },
+  typescript: {
+    tsconfigRootDir: import.meta.dirname,
+    typeAwareIgnores: ['**/*.config.{ts,mts,cts}', '**/e2e/**', '**/scripts/**'],
+  },
   unicorn: {
     filenameCase: [
       { case: 'camelCase', files: ['packages/tools/**/*.ts'] },
@@ -162,7 +166,7 @@ export default defineConfig({
 | `complexity` | `boolean \| number \| ComplexityOptions` | `['warn', 12]` | 函数圈复杂度上限，默认 `warn` 级别 12，支持 `{ level, max }` 或 `false` |
 | `maxLines` | `number \| false` | `500` | 单文件最大有效行数（跳过空行与注释），默认 `warn`，传 `false` 关闭 |
 | `numericSeparators` | `boolean` | `false` | 是否允许 `30_000` 数字分隔符；默认 `false` 自动去除分隔符 |
-| `typescript` | `boolean \| TypeScriptOptions` | `true` | 控制 TS 解析器、`projects`、`allowDefaultProject`、`typeAware` 等 |
+| `typescript` | `boolean \| TypeScriptOptions` | `true` | 控制 TS 解析器、`projects`、`typeAware`、`typeAwareIgnores` 等 |
 | `unicorn` | `boolean \| UnicornOptions` | `true` | 控制 Unicorn 41 条精选白名单、`nodeProtocol` 及 `filenameCase` |
 | `regexp` | `boolean \| RegexpOptions` | `true` | 正则表达式安全与防 ReDoS 检查 |
 | `test` | `boolean \| TestOptions` | `true` | Vitest 测试文件治理（禁 `.only`、禁重复标题并放宽行数与复杂度） |

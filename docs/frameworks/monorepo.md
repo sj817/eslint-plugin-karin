@@ -48,19 +48,24 @@ export default defineConfig({
 })
 ```
 
-### 多 `tsconfig.json` 解析与未纳管脚本兜底
+### 多 `tsconfig.json` 解析、未纳管文件豁免与大仓内存调优
 
-当各应用和子包分别维护独立的 `tsconfig.json` 时，通过 `typescript.projects` 告知 `eslint-import-resolver-typescript` 所有项目配置路径；同时配合 `typescript.tsconfigRootDir: import.meta.dirname` 确保从任意子目录运行 ESLint 都能正确解析。若仓库中还有少量未纳入任何 `tsconfig` 的脚本，可配合 `allowDefaultProject` 放行：
+当各应用和子包分别维护独立的 `tsconfig.json` 时，通过 `typescript.projects` 告知 `eslint-import-resolver-typescript` 所有项目配置路径，并配合 `typescript.tsconfigRootDir: import.meta.dirname` 确保从任意子目录运行都能正确解析
+
+对于未纳入任何 `tsconfig.json` 的配置脚本、E2E 测试或类型补丁文件，推荐使用 `typescript.typeAwareIgnores` 一键豁免类型感知检查（内部自动跳过 `projectService` 与全部 typed 规则，且不受 `allowDefaultProject` 最多 8 个文件、不支持 `**` 的限制）：
 
 ```ts
 export default defineConfig({
   typescript: {
-    allowDefaultProject: ['scripts/*.ts'],
     projects: ['tsconfig.json', 'apps/*/tsconfig.json', 'packages/*/tsconfig.json'],
     tsconfigRootDir: import.meta.dirname,
+    typeAwareIgnores: ['**/*.config.{ts,mts,cts}', '**/e2e/**', '**/scripts/**', '**/env.d.ts'],
   },
 })
 ```
+
+> [!TIP]
+> 当 Monorepo 包含数十份 `tsconfig.json` 且全仓单进程运行 `eslint .` 时，常驻 `projectService` 可能触及 Node.js 默认 4 GB 堆内存上限。建议按子包拆分运行、通过 `node --max-old-space-size=8192 ./node_modules/eslint/bin/eslint.js .` 提升内存上限，或在仅需快速校验的场景下权衡关闭 `typescript: { typeAware: false }`
 
 ### 共享 SDK 包严格具名导出与分目录命名规范
 

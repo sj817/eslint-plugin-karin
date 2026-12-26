@@ -86,14 +86,14 @@ export default defineConfig(
 
 **原因**：`typescript.typeAware` 默认为 `true`，会启用 `@typescript-eslint` 的 `projectService`。当某些零散 `.ts` / `.mts` 脚本（如 `scripts/*.ts` 或 `docs/.vitepress/config.mts`）没有被任何 `tsconfig.json` 的 `include` 覆盖时，解析器会报错
 
-**解决方式**：将这些脚本加入 `allowDefaultProject`，或在根目录脚本不需检查时开启 `ignoreRootConfigs: true`：
+**解决方式**：少量零散脚本可加入 `allowDefaultProject`；若涉及整批未入 `tsconfig` 的目录（如 `e2e/**`、`scripts/**`、各子包 `*.config.ts`、`env.d.ts`），推荐使用 `typeAwareIgnores` 自动跳过 `projectService` 与全部 typed 规则（仍保留全部语法级规则）：
 
 ```js
 export default defineConfig({
   ignoreRootConfigs: true,
   typescript: {
-    allowDefaultProject: ['scripts/*.ts', 'docs/.vitepress/*.mts'],
     tsconfigRootDir: import.meta.dirname,
+    typeAwareIgnores: ['**/*.config.{ts,mts,cts}', '**/e2e/**', '**/scripts/**', '**/env.d.ts'],
   },
 })
 ```
@@ -140,6 +140,30 @@ export default defineConfig({
 **原因**：旧配置或自定义覆盖可能未正确启用 `vue: true`，或覆盖了 `vue` 块的 `no-undef` 设置
 
 **解决方式**：确认已开启 `vue: true`。`createVueConfig` 会自动使用 `vue-eslint-parser` 并在启用 TypeScript 时将 `.vue` 的 `no-undef` 关闭。同时注意：若你需要对 `.vue` 开启 `vue: { typeAware: true }`，请确保项目 `tsconfig.json` 的 `include` 已包含 `**/*.vue`
+
+### `pnpm.overrides` 强制升级 `brace-expansion` 导致 ESLint 启动崩溃
+
+**原因**：上游 `eslint-plugin-import-x` 当前仍依赖 `minimatch@9`（依赖 `brace-expansion@^2`，使用默认导入 `import expand from 'brace-expansion'`），而 `eslint@10` 与 `eslint-plugin-unicorn@81` 使用 `brace-expansion@^5`（移除了默认导出）。若宿主仓库为修复 CVE 在 `pnpm.overrides` 中写入跨主版本的 `"brace-expansion@<5.0.6": ">=5.0.6"`，会破坏 `minimatch@9`
+
+**解决方式**：在 `pnpm.overrides` 中按主版本区间分别锁定安全版本，避免跨主版本覆写：
+
+```json
+{
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@>=1.0.0 <2.0.0": "^1.1.12",
+      "brace-expansion@>=2.0.0 <3.0.0": "^2.0.2",
+      "brace-expansion@>=5.0.0 <6.0.0": "^5.0.6"
+    }
+  }
+}
+```
+
+### 迁移后自定义 `max-lines` 告警数量上升
+
+**原因**：开启 `statementPadding: true` 后，控制流与变量声明块之间会自动补充约 10%~15% 的逻辑空行。本包内置的 `maxLines` 已默认开启 `skipBlankLines: true` 与 `skipComments: true`，不会受空行影响；但若项目此前覆盖了自定义 `max-lines` 且未设置 `skipBlankLines: true`，行数统计会随之增加
+
+**解决方式**：优先使用顶层 `maxLines` 选项（如 `maxLines: 500`），或确保自定义 `max-lines` 同步配置 `skipBlankLines: true`
 
 ### 规则覆盖没有生效
 

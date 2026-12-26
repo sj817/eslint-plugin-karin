@@ -4,12 +4,35 @@
  */
 
 import { flatConfigs as importConfigs } from 'eslint-plugin-import-x'
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import {
+  createTypeScriptImportResolver,
+  defaultConditionNames,
+} from 'eslint-import-resolver-typescript'
 
 import { JS_TS_FILES, TS_FILES } from '../constants'
 
 import type { Linter } from 'eslint'
 import type { KarinEslintOptions } from '../types'
+
+/**
+ * TypeScript 解析器补充扩展名列表，覆盖 ESM/CJS 子路径与样式导入
+ */
+const TS_RESOLVER_EXTENSIONS: string[] = [
+  '.ts',
+  '.tsx',
+  '.mts',
+  '.cts',
+  '.d.ts',
+  '.d.mts',
+  '.d.cts',
+  '.js',
+  '.jsx',
+  '.mjs',
+  '.cjs',
+  '.json',
+  '.node',
+  '.css',
+]
 
 /**
  * 构建导入校验与解析器配置块
@@ -34,12 +57,19 @@ export const createImportsConfig = (options: KarinEslintOptions = {}): Linter.Co
   if (options.typescript === false) return configs
 
   const tsOpts = typeof options.typescript === 'object' ? options.typescript : {}
+  const tsImportConfig = importConfigs.typescript as Linter.Config
 
   configs.push(
     {
-      ...(importConfigs.typescript as Linter.Config),
+      ...tsImportConfig,
       files: TS_FILES,
       name: `${prefix}/imports-typescript`,
+      rules: {
+        ...tsImportConfig.rules,
+        'import-x/default': 'off',
+        'import-x/namespace': 'off',
+        'import-x/no-named-as-default-member': 'off',
+      },
     },
     {
       files: TS_FILES,
@@ -48,6 +78,8 @@ export const createImportsConfig = (options: KarinEslintOptions = {}): Linter.Co
         'import-x/resolver-next': [
           createTypeScriptImportResolver({
             alwaysTryTypes: true,
+            conditionNames: [...defaultConditionNames, 'style'],
+            extensions: TS_RESOLVER_EXTENSIONS,
             noWarnOnMultipleProjects: true,
             ...(tsOpts.projects ? { project: tsOpts.projects } : {}),
           }),

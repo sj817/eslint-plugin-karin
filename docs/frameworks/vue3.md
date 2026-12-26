@@ -97,7 +97,7 @@ export default defineConfig({
 | `vue/multi-word-component-names` | `off` | 默认关闭以兼容 `App.vue`、`index.vue`；传 `vue.multiWordComponentNames: true` 开启为 `error` |
 | `vue/no-v-html` | `warn` | 提示 `v-html` 潜在 XSS 风险 |
 | `vue/padding-line-between-blocks` | `error`，`'always'` | 相邻顶层块之间强制保留空行 |
-| `vue/prefer-true-attribute-shorthand` | `error` | 布尔属性值为 `true` 时使用简写形式 |
+| `vue/prefer-true-attribute-shorthand` | `off` | 默认关闭以避免 Element Plus / Naive UI 等 `[String, Number, Boolean]` 联合类型 `value` prop 简写后被解析为空字符串 `""`，按需可在 `vue.overrides` 开启 |
 
 ## 高频场景正反例图鉴
 

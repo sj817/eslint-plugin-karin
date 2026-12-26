@@ -300,7 +300,7 @@ export const gitignoreLintPlugin: ESLint.Plugin = {
   },
   meta: {
     name: '@qwqo/karin-gitignore',
-    version: '0.1.1',
+    version: '0.1.2',
   },
   rules: {
     'smart-gitignore': smartGitignoreRule,

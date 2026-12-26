@@ -136,6 +136,7 @@ const buildStatementPadding = (
           { blankLine: 'any', next: 'if', prev: 'if' },
           { blankLine: 'always', next: '*', prev: 'multiline-block-like' },
           { blankLine: 'always', next: 'multiline-block-like', prev: '*' },
+          { blankLine: 'any', next: ['case', 'default'], prev: ['case', 'default'] },
         ],
       },
     },

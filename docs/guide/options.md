@@ -137,6 +137,7 @@ export default defineConfig({
 | `projects` | `string \| string[]` | `undefined` | 传给 `eslint-import-resolver-typescript` 的 `tsconfig` 路径或路径列表 |
 | `tsconfigRootDir` | `string` | `process.cwd()` | `tsconfig` 解析根目录 |
 | `typeAware` | `boolean` | `true` | 是否开启基于 `projectService` 的类型感知规则 |
+| `typeAwareIgnores` | `string[]` | `undefined` | 豁免类型感知检查（自动跳过 `projectService` 与全部 typed 规则）的文件模式列表 |
 
 ```js
 // @ts-check
@@ -151,6 +152,7 @@ export default defineConfig({
     projects: ['tsconfig.json', 'apps/*/tsconfig.json', 'packages/*/tsconfig.json'],
     tsconfigRootDir: import.meta.dirname,
     typeAware: true,
+    typeAwareIgnores: ['**/*.config.{ts,mts,cts}', '**/e2e/**'],
   },
 })
 ```

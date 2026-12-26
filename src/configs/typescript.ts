@@ -21,10 +21,14 @@ const buildTypeAwareConfigs = (prefix: string, tsOpts: TypeScriptOptions): Linte
   const projectService = allowList && allowList.length > 0
     ? { allowDefaultProject: allowList }
     : true
+  const ignores = tsOpts.typeAwareIgnores && tsOpts.typeAwareIgnores.length > 0
+    ? { ignores: tsOpts.typeAwareIgnores }
+    : {}
 
   return [
     {
       files: TS_FILES,
+      ...ignores,
       languageOptions: {
         parserOptions: {
           projectService,
@@ -35,6 +39,7 @@ const buildTypeAwareConfigs = (prefix: string, tsOpts: TypeScriptOptions): Linte
     },
     {
       files: TS_FILES,
+      ...ignores,
       name: `${prefix}/typed`,
       rules: {
         '@typescript-eslint/await-thenable': 'error',
@@ -53,11 +58,11 @@ const buildTypeAwareConfigs = (prefix: string, tsOpts: TypeScriptOptions): Linte
         '@typescript-eslint/require-array-sort-compare': ['error', { ignoreStringArrays: true }],
         'no-implied-eval': 'off',
         'no-unused-private-class-members': 'off',
-        ...tsOpts.overrides,
       },
     },
     {
       files: TYPE_TEST_FILES,
+      ...ignores,
       name: `${prefix}/type-tests`,
       rules: {
         '@typescript-eslint/no-floating-promises': 'off',
@@ -103,17 +108,17 @@ export const createTypeScriptConfig = (options: KarinEslintOptions = {}): Linter
     },
   ]
 
-  if (tsOpts.typeAware === false) {
-    if (tsOpts.overrides && Object.keys(tsOpts.overrides).length > 0) {
-      configs.push({
-        files: TS_FILES,
-        name: `${prefix}/typescript-overrides`,
-        rules: tsOpts.overrides,
-      })
-    }
-
-    return configs
+  if (tsOpts.typeAware !== false) {
+    configs.push(...buildTypeAwareConfigs(prefix, tsOpts))
   }
 
-  return [...configs, ...buildTypeAwareConfigs(prefix, tsOpts)]
+  if (tsOpts.overrides && Object.keys(tsOpts.overrides).length > 0) {
+    configs.push({
+      files: TS_FILES,
+      name: `${prefix}/typescript-overrides`,
+      rules: tsOpts.overrides,
+    })
+  }
+
+  return configs
 }

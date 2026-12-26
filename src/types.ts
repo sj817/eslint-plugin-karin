@@ -290,6 +290,8 @@ export interface TypeScriptOptions {
   tsconfigRootDir?: string
   /** 是否开启基于 projectService 的类型感知规则，默认 true */
   typeAware?: boolean
+  /** 豁免类型感知检查（自动跳过 projectService 与全部 typed 规则）的文件模式列表 */
+  typeAwareIgnores?: string[]
 }
 
 /**

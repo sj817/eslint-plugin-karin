@@ -99,7 +99,7 @@ const buildVueRules = (hasTs: boolean, vueOpts: VueOptions): Linter.RulesRecord 
   'vue/multi-word-component-names': vueOpts.multiWordComponentNames ? 'error' : 'off',
   'vue/no-v-html': 'warn',
   'vue/padding-line-between-blocks': ['error', 'always'],
-  'vue/prefer-true-attribute-shorthand': 'error',
+  'vue/prefer-true-attribute-shorthand': 'off',
   ...vueOpts.overrides,
 })
 

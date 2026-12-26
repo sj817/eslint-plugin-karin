@@ -125,4 +125,27 @@ describe('defineConfig 配置工厂', () => {
     expect(editorConfigs.some(item => item.name === 'karin/in-editor')).toBe(true)
     expect(ciConfigs.some(item => item.name === 'karin/in-editor')).toBe(false)
   })
+
+  it('TypeScript 模式下关闭冗余 import-x 静态规则并支持 typeAwareIgnores 豁免', () => {
+    const configs = defineConfig({
+      typescript: {
+        overrides: { '@typescript-eslint/no-explicit-any': 'warn' },
+        typeAwareIgnores: ['**/*.config.{ts,mts,cts}', '**/e2e/**'],
+      },
+    })
+
+    const tsImports = configs.find(item => item.name === 'karin/imports-typescript')
+    const projectService = configs.find(item => item.name === 'karin/project-service')
+    const typed = configs.find(item => item.name === 'karin/typed')
+    const typeTests = configs.find(item => item.name === 'karin/type-tests')
+    const tsOverrides = configs.find(item => item.name === 'karin/typescript-overrides')
+
+    expect(tsImports?.rules?.['import-x/default']).toBe('off')
+    expect(tsImports?.rules?.['import-x/namespace']).toBe('off')
+    expect(tsImports?.rules?.['import-x/no-named-as-default-member']).toBe('off')
+    expect(projectService?.ignores).toEqual(['**/*.config.{ts,mts,cts}', '**/e2e/**'])
+    expect(typed?.ignores).toEqual(['**/*.config.{ts,mts,cts}', '**/e2e/**'])
+    expect(typeTests?.ignores).toEqual(['**/*.config.{ts,mts,cts}', '**/e2e/**'])
+    expect(tsOverrides?.rules?.['@typescript-eslint/no-explicit-any']).toBe('warn')
+  })
 })
